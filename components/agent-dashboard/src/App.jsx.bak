@@ -1,0 +1,118 @@
+import React, { useState, useEffect } from 'react'
+
+const STATIC_AGENTS = [
+  { id: 'main', name: 'Yab', role: 'Main Assistant', phase: 'Coordinator', status: 'running', task: 'Chat with user', llm: 'minimax-m2.5', context: 'MEMORY.md, USER.md, SOUL.md' },
+  { id: 'bmad-pm', name: 'BMAD-PM', role: 'Product Manager', phase: 'Planning', status: 'idle', task: 'None', llm: 'minimax-m2.5', context: 'PRD.md' },
+  { id: 'bmad-architect', name: 'BMAD-Archi', role: 'Architect', phase: 'Solutioning', status: 'idle', task: 'None', llm: 'minimax-m2.5', context: 'Architecture.md' },
+  { id: 'bmad-dev', name: 'BMAD-Dev', role: 'Developer', phase: 'Implementation', status: 'idle', task: 'None', llm: 'minimax-m2.5', context: 'story-001.md' },
+  { id: 'bmad-sm', name: 'BMAD-SM', role: 'Scrum Master', phase: 'Implementation', status: 'idle', task: 'None', llm: 'minimax-m2.5', context: 'sprint-001.yaml' },
+  { id: 'bmad-analyst', name: 'BMAD-Analyst', role: 'Analyst', phase: 'Analysis', status: 'idle', task: 'None', llm: 'minimax-m2.5', context: 'research.md' },
+]
+
+export default function App() {
+  const [agents, setAgents] = useState(STATIC_AGENTS)
+  const [subAgents, setSubAgents] = useState([])
+  const [lastUpdate, setLastUpdate] = useState(new Date())
+  const [selectedAgent, setSelectedAgent] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [fullContext, setFullContext] = useState('')
+
+  useEffect(() => {
+    const fetchSubAgents = async () => {
+      try {
+        const response = await fetch('/api/subagents.json')
+        if (response.ok) {
+          const data = await response.json()
+          const dynamicAgents = data.dynamic || []
+          if (data.dynamic) {
+            const activeAgents = data.dynamic.map(s => ({
+              id: s.id,
+              name: s.name,
+              role: s.role || 'Session',
+              status: s.status || 'running',
+              llm: s.llm || 'minimax-m2.5',
+              context: s.context || ''
+            }))
+            setSubAgents(activeAgents)
+          } else {
+            setSubAgents([])
+          }
+        }
+      } catch (err) { setSubAgents([]) }
+    }
+    const interval = setInterval(fetchSubAgents, 5000)
+    fetchSubAgents()
+    return () => clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    const updated = [...STATIC_AGENTS]
+    const mainIdx = updated.findIndex(a => a.id === 'main')
+    if (mainIdx >= 0 && subAgents.length > 0) {
+      updated[mainIdx].status = 'running'
+      updated[mainIdx].task = `Managing ${subAgents.length} agent(s)`
+    }
+    setAgents(updated)
+    setLastUpdate(new Date())
+  }, [subAgents])
+
+  const runningCount = agents.filter(a => a.status === 'running').length
+
+  const handleContextClick = (agent) => {
+    setFullContext(agent.context || agent.task || 'No context')
+    setSelectedAgent(agent)
+    setShowModal(true)
+  }
+
+  const closeModal = () => { setShowModal(false); setSelectedAgent(null) }
+
+  return (
+    <div style={{ padding: '2rem', maxWidth: '1400px', margin: '0 auto' }}>
+      <header style={{ marginBottom: '2rem' }}>
+        <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>🤖 Agent Dashboard</h1>
+        <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>Last: {lastUpdate.toLocaleTimeString()}</p>
+      </header>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
+        <div style={{ background: '#1e293b', padding: '1rem', borderRadius: '8px' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#3b82f6' }}>{agents.length}</div>
+          <div style={{ color: '#94a3b8', fontSize: '0.875rem' }}>Total</div>
+        </div>
+        <div style={{ background: '#1e293b', padding: '1rem', borderRadius: '8px' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#22c55e' }}>{runningCount}</div>
+          <div style={{ color: '#94a3b8', fontSize: '0.875rem' }}>Running</div>
+        </div>
+        <div style={{ background: '#1e293b', padding: '1rem', borderRadius: '8px' }}>
+          <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#3b82f6' }}>{subAgents.length}</div>
+          <div style={{ color: '#94a3b8', fontSize: '0.875rem' }}>Dynamic</div>
+        </div>
+      </div>
+
+      <div style={{ background: '#1e293b', padding: '1rem', borderRadius: '8px', marginBottom: '2rem' }}>
+        <h2 style={{ marginBottom: '1rem' }}>🗺️ Agent Map</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1rem' }}>
+          {agents.map(a => (
+            <div key={a.id} style={{ background: '#0f172a', padding: '1rem', borderRadius: '8px', border: a.status === 'running' ? '2px solid #22c55e' : '1px solid #334155' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ fontWeight: 'bold' }}>{a.name.substring(0, 20)}</span>
+                <span style={{ color: a.status === 'running' ? '#22c55e' : '#94a3b8' }}>{a.status}</span>
+              </div>
+              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>{a.role}</div>
+              <div 
+                style={{ fontSize: '0.7rem', color: '#3b82f6', marginTop: '0.5rem', cursor: 'pointer', textDecoration: 'underline' }}
+                onClick={() => handleContextClick(a)}
+              >
+                📝 {(a.context || a.task || 'No context').substring(0, 50)}...
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {showModal && selectedAgent && (
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }} onClick={closeModal}>
+          <div style={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px', maxWidth: '800px', maxHeight: '80vh', width: '90%', padding: '1.5rem' }} onClick={e => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>{selectedAgent.name}</h3>
+              <button onClick={closeModal} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '1.5rem', cursor: 'pointer' }}>✕</button>
+}

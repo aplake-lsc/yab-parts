@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "title": "Memory Update Feature in ChatGPT",
+    "summary": "New feature allowing GPT to remember previous conversations for personalized experiences. Users can now program their personal GPT's memory.",
+    "link": "https://www.reddit.com/r/ChatGPT/comments/1cfyycb/memory_update/",
+    "date": "2026-03-23",
+    "type": "article"
+  },
+  {
+    "id": "2",
+    "title": "Memory Reconsolidation Research",
+    "summary": "Experimental evidence showing that retrieval-induced plasticity enables memory updates with new information. Important for AI memory systems.",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605913/",
+    "date": "2026-03-23",
+    "type": "research"
+  },
+  {
+    "id": "3",
+    "title": "MuninnDB Cognitive Memory System",
+    "summary": "Local cognitive memory database that strengthens with use, fades when unused, and pushes relevant memories when needed. Part of OpenClaw's memory infrastructure.",
+    "link": "https://termo.ai/skills/muninn",
+    "date": "2026-03-23",
+    "type": "technology"
+  },
+  {
+    "id": "4",
+    "title": "Sync.com Cloud Storage Platform",
+    "summary": "Secure cloud storage platform designed to protect privacy with end-to-end encryption. Alternative to traditional cloud storage solutions.",
+    "link": "https://www.sync.com/",
+    "date": "2026-03-23",
+    "type": "tool"
+  },
+  {
+    "id": "5",
+    "title": "Gemini CLI Integration",
+    "summary": "Google's open-source AI agent that brings Gemini directly to your terminal with context files, checkpointing, and token caching capabilities.",
+    "link": "https://github.com/google-gemini/gemini-cli",
+    "date": "2026-03-23",
+    "type": "tool"
+  }
+]

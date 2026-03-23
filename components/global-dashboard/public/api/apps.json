@@ -1,0 +1,90 @@
+[
+  {
+    "id": "antfarm",
+    "name": "Antfarm Dashboard",
+    "description": "Visual workflow orchestration and monitoring system for multi-agent workflows",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "http://localhost:3333"
+      },
+      {
+        "label": "Workflow Editor",
+        "url": "http://localhost:3333/editor"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "doc-manager",
+    "name": "Document Manager V2",
+    "description": "React-based document processing and management system with OpenSearch integration",
+    "links": [
+      {
+        "label": "Main Interface",
+        "url": "http://localhost:3005"
+      },
+      {
+        "label": "Architecture Docs",
+        "url": "http://localhost:3005/docs/architecture"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "memu",
+    "name": "memU Memory Service",
+    "description": "Local cognitive memory database for storing thoughts, selections, and project details",
+    "links": [
+      {
+        "label": "API Endpoint",
+        "url": "http://localhost:8082"
+      },
+      {
+        "label": "Health Check",
+        "url": "http://localhost:8082/health"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "muninn",
+    "name": "MuninnDB",
+    "description": "Cognitive memory database that strengthens with use and fades when unused",
+    "links": [
+      {
+        "label": "API Endpoint",
+        "url": "http://localhost:8475"
+      },
+      {
+        "label": "Health Check",
+        "url": "http://localhost:8475/api/health"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "n8n",
+    "name": "n8n Workflow Automation",
+    "description": "Workflow automation platform with MCP server enhancements",
+    "links": [
+      {
+        "label": "Main Interface",
+        "url": "http://localhost:5678"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "id": "agent-dashboard",
+    "name": "Agent Status Dashboard",
+    "description": "Real-time monitoring of active agents, their roles, and resource usage",
+    "links": [
+      {
+        "label": "Dashboard",
+        "url": "http://localhost:5173"
+      }
+    ],
+    "status": "active"
+  }
+]

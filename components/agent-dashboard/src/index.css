@@ -1,0 +1,46 @@
+:root {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+.badge-success { background: #166534; color: #86efac; }
+.badge-warning { background: #854d0e; color: #fde047; }
+.badge-error { background: #991b1b; color: #fca5a5; }
+.badge-info { background: #1e40af; color: #93c5fd; }
+
+.agent-node {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  min-width: 200px;
+}
+
+.agent-node.running { border-color: var(--success); }
+.agent-node.waiting { border-color: var(--warning); }
+.agent-node.done { border-color: var(--text-muted); }

@@ -1,0 +1,49 @@
+{
+  "updated": "2026-03-10T00:32:01.226Z",
+  "main": {
+    "id": "main",
+    "name": "Yab",
+    "status": "running",
+    "task": "Active session",
+    "llm": "minimax-m2.5",
+    "context": "Main session"
+  },
+  "agents": [
+    {
+      "id": "bmad-pm",
+      "name": "BMAD-PM",
+      "role": "Product Manager",
+      "status": "idle",
+      "context": "Ready"
+    },
+    {
+      "id": "bmad-architect",
+      "name": "BMAD-Archi",
+      "role": "Architect",
+      "status": "idle",
+      "context": "Ready"
+    },
+    {
+      "id": "bmad-dev",
+      "name": "BMAD-Dev",
+      "role": "Developer",
+      "status": "idle",
+      "context": "Ready"
+    },
+    {
+      "id": "bmad-sm",
+      "name": "BMAD-SM",
+      "role": "Scrum Master",
+      "status": "idle",
+      "context": "Ready"
+    },
+    {
+      "id": "bmad-analyst",
+      "name": "BMAD-Analyst",
+      "role": "Analyst",
+      "status": "idle",
+      "context": "Ready"
+    }
+  ],
+  "watchdogLastRun": "2026-03-10T00:32:05.450Z"
+}
